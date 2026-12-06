@@ -1,7 +1,7 @@
 #![deny(clippy::unwrap_used)]
 
 use actix_web::{HttpResponse, Responder, post, web};
-use rand::Rng;
+use rand::RngExt;
 
 use crate::{SharedState, errors::AppError, static_files};
 

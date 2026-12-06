@@ -28,7 +28,7 @@ impl TestContext {
 
     async fn request_session_page(&self, session_id: &str) -> reqwest::Response {
         self.client
-            .get(format!("{}/page?session={}", &self.url, &session_id))
+            .get(format!("{}/page?session={}", self.url, session_id))
             .send()
             .await
             .expect("")
@@ -41,8 +41,8 @@ impl TestContext {
         page: &str,
     ) -> reqwest::Response {
         let url = match session_id {
-            None => format!("{}/page", &self.url),
-            Some(session_id) => format!("{}/page?session={}", &self.url, session_id),
+            None => format!("{}/page", self.url),
+            Some(session_id) => format!("{}/page?session={}", self.url, session_id),
         };
         let mut builder = self.client.post(&url);
         if let Some(token) = token {
